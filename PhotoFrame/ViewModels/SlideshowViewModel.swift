@@ -16,7 +16,8 @@ final class SlideshowViewModel: ObservableObject {
 
     // MARK: - Private
 
-    private var assets: [PHAsset] = []
+    private var assets: [PHAsset] = []          // original fetched order
+    private var shuffledAssets: [PHAsset] = []  // randomised copy for current loop
     private var currentIndex = 0
     private var slideshowTimer: Task<Void, Never>?
     private var blackoutCheckTimer: Task<Void, Never>?
@@ -60,8 +61,14 @@ final class SlideshowViewModel: ObservableObject {
         assets = photosService.fetchAssets(forAlbumID: albumID)
             .filter { $0.pixelWidth > 0 }   // skip any corrupt/inaccessible assets
         guard !assets.isEmpty else { return }
-        currentIndex = 0
+        beginNewLoop()
         advanceSlideshow()
+    }
+
+    /// Shuffles assets into a fresh random order for a new loop pass
+    private func beginNewLoop() {
+        shuffledAssets = assets.shuffled()
+        currentIndex = 0
     }
 
     // MARK: - Slideshow Loop
@@ -81,13 +88,12 @@ final class SlideshowViewModel: ObservableObject {
                     continue
                 }
 
-                // Pick current and next asset
-                guard !assets.isEmpty else {
+                guard !shuffledAssets.isEmpty else {
                     try? await Task.sleep(for: .seconds(5))
                     continue
                 }
 
-                currentAsset = assets[currentIndex]
+                currentAsset = shuffledAssets[currentIndex]
 
                 // Wait for the configured interval
                 let interval = settings.resolvedInterval
@@ -95,8 +101,13 @@ final class SlideshowViewModel: ObservableObject {
 
                 if Task.isCancelled { break }
 
-                // Advance index, wrapping around
-                currentIndex = (currentIndex + 1) % assets.count
+                // Advance index; reshuffle when a full loop completes
+                let nextIndex = currentIndex + 1
+                if nextIndex >= shuffledAssets.count {
+                    beginNewLoop()  // re-randomise for the next pass
+                } else {
+                    currentIndex = nextIndex
+                }
             }
         }
     }
