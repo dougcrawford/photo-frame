@@ -11,7 +11,6 @@ final class SlideshowViewModel: ObservableObject {
     // MARK: - Published State
 
     @Published var currentAsset: PHAsset?
-    @Published var nextAsset: PHAsset?       // pre-loaded for side-by-side layout
     @Published var isBlackout = false
     @Published var showControls = false      // tap-to-reveal settings button
 
@@ -89,9 +88,6 @@ final class SlideshowViewModel: ObservableObject {
                 }
 
                 currentAsset = assets[currentIndex]
-                // Peek at next asset for potential side-by-side use
-                let nextIndex = (currentIndex + 1) % assets.count
-                nextAsset = assets.count > 1 ? assets[nextIndex] : nil
 
                 // Wait for the configured interval
                 let interval = settings.resolvedInterval
@@ -100,7 +96,7 @@ final class SlideshowViewModel: ObservableObject {
                 if Task.isCancelled { break }
 
                 // Advance index, wrapping around
-                currentIndex = nextIndex
+                currentIndex = (currentIndex + 1) % assets.count
             }
         }
     }
@@ -151,13 +147,4 @@ final class SlideshowViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Layout Helpers
-
-    /// Returns true when we should show two photos side-by-side.
-    /// Condition: device is landscape AND the current photo is portrait.
-    func shouldShowSideBySide(deviceIsLandscape: Bool) -> Bool {
-        guard let asset = currentAsset else { return false }
-        let photoIsPortrait = asset.pixelHeight > asset.pixelWidth
-        return deviceIsLandscape && photoIsPortrait
-    }
 }
