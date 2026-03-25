@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B001000101000000 /* PhotoFrameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000101000000 /* PhotoFrameApp.swift */; };
+		B001000101000000 /* MantleboxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000101000000 /* MantleboxApp.swift */; };
 		B001000102000000 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000102000000 /* ContentView.swift */; };
 		B001000103000000 /* SlideshowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000103000000 /* SlideshowView.swift */; };
 		B001000104000000 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000104000000 /* SettingsView.swift */; };
@@ -23,7 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A001000101000000 /* PhotoFrameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFrameApp.swift; sourceTree = "<group>"; };
+		A001000101000000 /* MantleboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MantleboxApp.swift; sourceTree = "<group>"; };
 		A001000102000000 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A001000103000000 /* SlideshowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideshowView.swift; sourceTree = "<group>"; };
 		A001000104000000 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -37,7 +37,7 @@
 		A00100010C000000 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A00100010D000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A00100010E000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		C001000100000000 /* PhotoFrame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoFrame.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C001000100000000 /* Mantlebox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mantlebox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,12 +54,12 @@
 		E001000100000000 = {
 			isa = PBXGroup;
 			children = (
-				F001000101000000 /* PhotoFrame */,
+				F001000101000000 /* Mantlebox */,
 				F001000102000000 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		F001000101000000 /* PhotoFrame */ = {
+		F001000101000000 /* Mantlebox */ = {
 			isa = PBXGroup;
 			children = (
 				F001000110000000 /* App */,
@@ -71,13 +71,13 @@
 				A00100010D000000 /* Assets.xcassets */,
 				A00100010E000000 /* Info.plist */,
 			);
-			path = PhotoFrame;
+			path = Mantlebox;
 			sourceTree = "<group>";
 		};
 		F001000102000000 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C001000100000000 /* PhotoFrame.app */,
+				C001000100000000 /* Mantlebox.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,7 +85,7 @@
 		F001000110000000 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				A001000101000000 /* PhotoFrameApp.swift */,
+				A001000101000000 /* MantleboxApp.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -147,9 +147,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		T001000100000000 /* PhotoFrame */ = {
+		T001000100000000 /* Mantlebox */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = X001000102000000 /* Build configuration list for PBXNativeTarget "PhotoFrame" */;
+			buildConfigurationList = X001000102000000 /* Build configuration list for PBXNativeTarget "Mantlebox" */;
 			buildPhases = (
 				P001000101000000 /* Sources */,
 				D001000100000000 /* Frameworks */,
@@ -159,9 +159,9 @@
 			);
 			dependencies = (
 			);
-			name = PhotoFrame;
-			productName = PhotoFrame;
-			productReference = C001000100000000 /* PhotoFrame.app */;
+			name = Mantlebox;
+			productName = Mantlebox;
+			productReference = C001000100000000 /* Mantlebox.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -179,7 +179,7 @@
 					};
 				};
 			};
-			buildConfigurationList = X001000101000000 /* Build configuration list for PBXProject "PhotoFrame" */;
+			buildConfigurationList = X001000101000000 /* Build configuration list for PBXProject "Mantlebox" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -192,7 +192,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				T001000100000000 /* PhotoFrame */,
+				T001000100000000 /* Mantlebox */,
 			);
 		};
 /* End PBXProject section */
@@ -213,7 +213,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B001000101000000 /* PhotoFrameApp.swift in Sources */,
+				B001000101000000 /* MantleboxApp.swift in Sources */,
 				B001000102000000 /* ContentView.swift in Sources */,
 				B001000103000000 /* SlideshowView.swift in Sources */,
 				B001000104000000 /* SettingsView.swift in Sources */,
@@ -358,7 +358,7 @@
 				DEVELOPMENT_TEAM = PNL9BRYZDL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PhotoFrame/Info.plist;
+				INFOPLIST_FILE = Mantlebox/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -384,7 +384,7 @@
 				DEVELOPMENT_TEAM = PNL9BRYZDL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PhotoFrame/Info.plist;
+				INFOPLIST_FILE = Mantlebox/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -402,7 +402,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		X001000101000000 /* Build configuration list for PBXProject "PhotoFrame" */ = {
+		X001000101000000 /* Build configuration list for PBXProject "Mantlebox" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				X001000103000000 /* Debug */,
@@ -411,7 +411,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		X001000102000000 /* Build configuration list for PBXNativeTarget "PhotoFrame" */ = {
+		X001000102000000 /* Build configuration list for PBXNativeTarget "Mantlebox" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				X001000105000000 /* Debug */,

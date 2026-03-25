@@ -1,9 +1,9 @@
 import SwiftUI
 
-// MARK: - PhotoFrameApp
+// MARK: - MantleboxApp
 
 @main
-struct PhotoFrameApp: App {
+struct MantleboxApp: App {
 
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
