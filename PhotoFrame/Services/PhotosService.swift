@@ -22,17 +22,14 @@ final class PhotosService {
 
     // MARK: - Albums
 
-    /// Returns all user-created albums and smart albums that contain photos
+    /// Returns all user-created albums and smart albums that contain photos, sorted alphabetically
     func fetchAlbums() -> [PhotoAlbum] {
         var albums: [PhotoAlbum] = []
 
         // User albums
-        let userAlbumOptions = PHFetchOptions()
-        userAlbumOptions.sortDescriptors = [NSSortDescriptor(key: "localizedTitle", ascending: true)]
         let userCollections = PHAssetCollection.fetchAssetCollections(
-            with: .album, subtype: .any, options: userAlbumOptions
+            with: .album, subtype: .any, options: nil
         )
-
         userCollections.enumerateObjects { collection, _, _ in
             if let album = self.albumFrom(collection: collection) {
                 albums.append(album)
@@ -49,7 +46,8 @@ final class PhotosService {
             }
         }
 
-        return albums
+        // Sort the combined list alphabetically, locale-aware
+        return albums.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
     /// Fetches assets for a specific album ID
