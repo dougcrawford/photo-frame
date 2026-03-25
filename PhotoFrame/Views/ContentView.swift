@@ -6,7 +6,9 @@ import Photos
 /// Top-level view that routes between the slideshow and settings screens
 struct ContentView: View {
 
-    @State private var showSettings = false
+    // Start with settings open if no album has been chosen yet, so that
+    // pressing Done transitions true→false and triggers a re-render.
+    @State private var showSettings: Bool = SettingsService.shared.load().selectedAlbumID == nil
     @State private var authStatus: PHAuthorizationStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
 
     private var hasAlbumSelected: Bool {
@@ -29,10 +31,6 @@ struct ContentView: View {
             }
         }
         .task { await requestAuthIfNeeded() }
-        .onChange(of: showSettings) {
-            // When returning from settings, re-evaluate routing
-            // (the view body re-runs automatically via state change)
-        }
     }
 
     // MARK: - Permission
