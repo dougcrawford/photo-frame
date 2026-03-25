@@ -29,6 +29,8 @@ struct SlideshowView: View {
             .onTapGesture { viewModel.handleTap() }
         }
         .ignoresSafeArea()
+        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
         .onAppear { viewModel.start() }
         .onDisappear { viewModel.stop() }
     }
