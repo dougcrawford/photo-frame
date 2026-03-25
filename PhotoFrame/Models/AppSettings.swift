@@ -1,0 +1,73 @@
+import Foundation
+
+// MARK: - Interval Type
+
+enum IntervalType: String, CaseIterable, Codable {
+    case fixed = "fixed"
+    case random = "random"
+
+    var displayName: String {
+        switch self {
+        case .fixed: return "Fixed"
+        case .random: return "Random"
+        }
+    }
+}
+
+// MARK: - AppSettings Model
+
+/// All user-configurable settings, persisted via UserDefaults
+struct AppSettings: Codable, Equatable {
+    // Album
+    var selectedAlbumID: String?
+    var selectedAlbumName: String?
+
+    // Interval
+    var intervalType: IntervalType = .fixed
+    var fixedInterval: Double = 5.0          // seconds
+    var randomIntervalMin: Double = 3.0      // seconds
+    var randomIntervalMax: Double = 8.0      // seconds
+
+    // Blackout hours
+    var blackoutEnabled: Bool = false
+    var blackoutStartHour: Int = 22          // 10 PM
+    var blackoutStartMinute: Int = 0
+    var blackoutEndHour: Int = 6             // 6 AM
+    var blackoutEndMinute: Int = 0
+
+    // Screen-on
+    var keepDisplayOn: Bool = true
+
+    // MARK: Computed helpers
+
+    /// Returns the display interval in seconds for the current settings
+    var resolvedInterval: Double {
+        switch intervalType {
+        case .fixed:
+            return max(1.0, fixedInterval)
+        case .random:
+            let lo = max(1.0, randomIntervalMin)
+            let hi = max(lo + 1.0, randomIntervalMax)
+            return Double.random(in: lo...hi)
+        }
+    }
+
+    /// Whether a specific Date falls inside the blackout window
+    func isBlackout(at date: Date = Date()) -> Bool {
+        guard blackoutEnabled else { return false }
+        let cal = Calendar.current
+        let h = cal.component(.hour, from: date)
+        let m = cal.component(.minute, from: date)
+        let totalMinutes = h * 60 + m
+        let startTotal = blackoutStartHour * 60 + blackoutStartMinute
+        let endTotal = blackoutEndHour * 60 + blackoutEndMinute
+
+        if startTotal < endTotal {
+            // Same-day window (e.g., 02:00–06:00)
+            return totalMinutes >= startTotal && totalMinutes < endTotal
+        } else {
+            // Overnight window (e.g., 22:00–06:00)
+            return totalMinutes >= startTotal || totalMinutes < endTotal
+        }
+    }
+}
