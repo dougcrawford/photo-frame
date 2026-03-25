@@ -3,51 +3,71 @@ import Photos
 
 // MARK: - PhotoDisplayView
 
-/// Loads and displays a single PHAsset image, scaled to fill available space
+/// Loads PHAsset images and cross-dissolves between them.
+/// Holds UIImage values directly so the outgoing image is always
+/// available in memory — no reload flash during transitions.
 struct PhotoDisplayView: View {
 
     let asset: PHAsset
     let targetSize: CGSize
 
-    @State private var image: UIImage?
-    @State private var loadedAssetID: String?
+    // Two image layers for cross-dissolve: outgoing sits below, incoming fades in on top
+    @State private var bottomImage: UIImage?
+    @State private var topImage: UIImage?
+    @State private var topOpacity: Double = 1.0
+
+    private let transitionDuration: Double = 1.5
 
     var body: some View {
-        GeometryReader { geo in
-            Group {
-                if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: geo.size.width, height: geo.size.height)
-                        .clipped()
-                } else {
-                    Color.black   // placeholder while loading
-                }
+        ZStack {
+            if let bottom = bottomImage {
+                imageView(bottom)
             }
-            .onAppear { loadIfNeeded(size: geo.size) }
-            .onChange(of: asset.localIdentifier) { loadIfNeeded(size: geo.size) }
+            if let top = topImage {
+                imageView(top)
+                    .opacity(topOpacity)
+            }
         }
+        .onAppear   { loadImage(for: asset, initial: true)  }
+        .onChange(of: asset.localIdentifier) { loadImage(for: asset, initial: false) }
     }
 
     // MARK: - Private
 
-    private func loadIfNeeded(size: CGSize) {
-        guard asset.localIdentifier != loadedAssetID else { return }
-        loadedAssetID = asset.localIdentifier
-        image = nil
+    @ViewBuilder
+    private func imageView(_ uiImage: UIImage) -> some View {
+        Image(uiImage: uiImage)
+            .resizable()
+            .scaledToFill()
+            .frame(width: targetSize.width, height: targetSize.height)
+            .clipped()
+    }
 
+    private func loadImage(for asset: PHAsset, initial: Bool) {
+        let assetID = asset.localIdentifier
         let scale = UIScreen.main.scale
         let pixelSize = CGSize(
-            width: size.width * scale,
-            height: size.height * scale
+            width: targetSize.width * scale,
+            height: targetSize.height * scale
         )
 
         Task {
-            let loaded = await PhotosService.shared.loadImage(for: asset, targetSize: pixelSize)
-            // Only apply if the asset hasn't changed while we were loading
-            if asset.localIdentifier == loadedAssetID {
-                image = loaded
+            guard let loaded = await PhotosService.shared.loadImage(for: asset, targetSize: pixelSize) else { return }
+            // Discard result if the asset changed while we were loading
+            guard asset.localIdentifier == assetID else { return }
+
+            if initial || topImage == nil {
+                // First image: show immediately, no transition
+                topImage = loaded
+                topOpacity = 1.0
+            } else {
+                // Subsequent images: cross-dissolve using already-in-memory UIImages
+                bottomImage = topImage   // outgoing — no reload needed
+                topImage = loaded        // incoming — start transparent
+                topOpacity = 0.0
+                withAnimation(.easeInOut(duration: transitionDuration)) {
+                    topOpacity = 1.0
+                }
             }
         }
     }
