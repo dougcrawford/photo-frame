@@ -6,7 +6,7 @@ import Photos
 struct SettingsView: View {
 
     @StateObject private var viewModel = SettingsViewModel()
-    @Binding var showSettings: Bool
+    var onDone: () -> Void
 
     // Explicit focus management so the keyboard reliably appears on tap
     private enum Field { case fixedInterval, randomMin, randomMax }
@@ -27,7 +27,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
                         viewModel.saveSettings()
-                        showSettings = false
+                        onDone()
                     }
                     .fontWeight(.semibold)
                 }

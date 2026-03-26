@@ -6,17 +6,9 @@ import Photos
 /// Top-level view that routes between the slideshow and settings screens
 struct ContentView: View {
 
-    @State private var hasAlbumSelected: Bool
-    @State private var showSettings: Bool
+    @State private var hasAlbumSelected: Bool = SettingsService.shared.load().selectedAlbumID != nil
+    @State private var showSettings: Bool = false
     @State private var authStatus: PHAuthorizationStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
-
-    init() {
-        let albumPicked = SettingsService.shared.load().selectedAlbumID != nil
-        // On first launch (no album), open settings immediately so that
-        // pressing Done is a real true→false transition on showSettings.
-        _hasAlbumSelected = State(initialValue: albumPicked)
-        _showSettings     = State(initialValue: !albumPicked)
-    }
 
     var body: some View {
         Group {
@@ -29,18 +21,17 @@ struct ContentView: View {
                     SlideshowView(showSettings: $showSettings)
                         .ignoresSafeArea()
                 } else {
-                    SettingsView(showSettings: $showSettings)
+                    // Pass an explicit onDone closure so Done always
+                    // re-reads album state and dismisses, regardless of
+                    // what showSettings was before (fixes first-launch bug).
+                    SettingsView {
+                        hasAlbumSelected = SettingsService.shared.load().selectedAlbumID != nil
+                        showSettings = false
+                    }
                 }
             }
         }
         .task { await requestAuthIfNeeded() }
-        // Re-read album state whenever settings closes, so the router
-        // picks up any album selection made during that session.
-        .onChange(of: showSettings) { _, isShowing in
-            if !isShowing {
-                hasAlbumSelected = SettingsService.shared.load().selectedAlbumID != nil
-            }
-        }
     }
 
     // MARK: - Permission
