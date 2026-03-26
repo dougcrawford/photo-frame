@@ -48,9 +48,9 @@ struct AppSettings: Codable, Equatable {
 
     // Interval
     var intervalType: IntervalType = .fixed
-    var fixedInterval: Double = 5.0          // seconds
-    var randomIntervalMin: Double = 3.0      // seconds
-    var randomIntervalMax: Double = 8.0      // seconds
+    var fixedInterval: Double = 30.0         // seconds
+    var randomIntervalMin: Double = 30.0     // seconds
+    var randomIntervalMax: Double = 180.0    // seconds
 
     // Blackout hours
     var blackoutEnabled: Bool = false
