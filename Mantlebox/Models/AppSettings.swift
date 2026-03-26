@@ -62,9 +62,6 @@ struct AppSettings: Codable, Equatable {
     // Screen-on
     var keepDisplayOn: Bool = true
 
-    // Display mode
-    var displayMode: DisplayMode = .smartFill
-
     // Clock overlay
     var showClockOverlay: Bool = false
 

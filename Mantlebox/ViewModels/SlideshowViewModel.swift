@@ -14,7 +14,6 @@ final class SlideshowViewModel: ObservableObject {
     @Published var isBlackout = false
     @Published var showControls = false      // tap-to-reveal settings button
     @Published var showClockOverlay = false
-    @Published var displayMode: DisplayMode = .smartFill
 
     // MARK: - Private
 
@@ -54,7 +53,6 @@ final class SlideshowViewModel: ObservableObject {
     func reloadSettings() {
         settings = settingsService.load()
         showClockOverlay = settings.showClockOverlay
-        displayMode = settings.displayMode
         applyScreenOnSetting()
     }
 

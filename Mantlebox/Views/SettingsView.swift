@@ -168,15 +168,6 @@ struct SettingsView: View {
 
     private var displaySection: some View {
         Section("Display") {
-            Picker("Display Mode", selection: $viewModel.settings.displayMode) {
-                ForEach(DisplayMode.allCases, id: \.self) { mode in
-                    VStack(alignment: .leading) {
-                        Text(mode.displayName)
-                    }
-                    .tag(mode)
-                }
-            }
-            .pickerStyle(.navigationLink)
             Toggle("Keep Display On", isOn: $viewModel.settings.keepDisplayOn)
             Toggle("Show Clock & Date", isOn: $viewModel.settings.showClockOverlay)
         }
