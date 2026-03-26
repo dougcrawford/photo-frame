@@ -19,6 +19,7 @@ struct SettingsView: View {
                 intervalSection
                 blackoutSection
                 displaySection
+                versionFooter
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -169,5 +170,18 @@ struct SettingsView: View {
         Section("Display") {
             Toggle("Keep Display On", isOn: $viewModel.settings.keepDisplayOn)
         }
+    }
+
+    // MARK: - Version Footer
+
+    private var versionFooter: some View {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+        let build   = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
+        return Text("Mantlebox v\(version) (\(build))")
+            .font(.footnote)
+            .foregroundStyle(.tertiary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .listRowBackground(Color.clear)
     }
 }
