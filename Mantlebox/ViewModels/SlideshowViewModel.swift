@@ -143,23 +143,10 @@ final class SlideshowViewModel: ObservableObject {
 
     // MARK: - Controls Visibility
 
-    /// Called when user taps the screen — reveals controls and skips to the next image
+    /// Called when user taps the screen — reveals the settings button only
     func handleTap() {
         showControls = true
         scheduleControlHide()
-        skipToNext()
-    }
-
-    private func skipToNext() {
-        guard !shuffledAssets.isEmpty, !isBlackout else { return }
-        let nextIndex = currentIndex + 1
-        if nextIndex >= shuffledAssets.count {
-            beginNewLoop()
-        } else {
-            currentIndex = nextIndex
-        }
-        // Restart the loop from the new index, resetting the interval timer
-        advanceSlideshow()
     }
 
     private func scheduleControlHide() {
