@@ -22,6 +22,7 @@
 		B00100010C000000 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00100010C000000 /* AppDelegate.swift */; };
 		B001000120000000 /* PhotoAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000120000000 /* PhotoAnalysisService.swift */; };
 		B00100010D000000 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00100010D000000 /* Assets.xcassets */; };
+		B00100010F000000 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A00100010F000000 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 		A001000120000000 /* PhotoAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAnalysisService.swift; sourceTree = "<group>"; };
 		A00100010D000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A00100010E000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A00100010F000000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C001000100000000 /* Mantlebox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mantlebox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -74,6 +76,7 @@
 				F001000116000000 /* Utilities */,
 				A00100010D000000 /* Assets.xcassets */,
 				A00100010E000000 /* Info.plist */,
+				A00100010F000000 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Mantlebox;
 			sourceTree = "<group>";
@@ -209,6 +212,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00100010D000000 /* Assets.xcassets in Resources */,
+				B00100010F000000 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -372,7 +376,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.3;
+				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -398,7 +402,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.3;
+				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
