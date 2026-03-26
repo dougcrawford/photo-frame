@@ -169,6 +169,7 @@ struct SettingsView: View {
     private var displaySection: some View {
         Section("Display") {
             Toggle("Keep Display On", isOn: $viewModel.settings.keepDisplayOn)
+            Toggle("Show Clock & Date", isOn: $viewModel.settings.showClockOverlay)
         }
     }
 

@@ -38,6 +38,9 @@ struct AppSettings: Codable, Equatable {
     // Screen-on
     var keepDisplayOn: Bool = true
 
+    // Clock overlay
+    var showClockOverlay: Bool = false
+
     // MARK: Computed helpers
 
     /// Returns the display interval in seconds for the current settings

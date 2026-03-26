@@ -20,6 +20,11 @@ struct SlideshowView: View {
                     photoContent(geo: geo)
                 }
 
+                // Clock overlay (shown whenever enabled, not just on tap)
+                if viewModel.showClockOverlay {
+                    ClockOverlayView()
+                }
+
                 // Tap-to-reveal settings button
                 if viewModel.showControls {
                     settingsOverlay
