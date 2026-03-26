@@ -149,6 +149,30 @@ final class SlideshowViewModel: ObservableObject {
         scheduleControlHide()
     }
 
+    /// Skips forward to the next image immediately, resetting the interval timer
+    func skipToNext() {
+        guard !shuffledAssets.isEmpty, !isBlackout else { return }
+        let nextIndex = currentIndex + 1
+        if nextIndex >= shuffledAssets.count {
+            beginNewLoop()
+        } else {
+            currentIndex = nextIndex
+        }
+        advanceSlideshow()
+    }
+
+    /// Steps back to the previous image, resetting the interval timer
+    func skipToPrevious() {
+        guard !shuffledAssets.isEmpty, !isBlackout else { return }
+        if currentIndex == 0 {
+            // Wrap to end of current shuffled loop
+            currentIndex = shuffledAssets.count - 1
+        } else {
+            currentIndex -= 1
+        }
+        advanceSlideshow()
+    }
+
     private func scheduleControlHide() {
         controlHideTask?.cancel()
         controlHideTask = Task {

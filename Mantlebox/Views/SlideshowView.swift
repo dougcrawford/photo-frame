@@ -27,6 +27,16 @@ struct SlideshowView: View {
             }
             .contentShape(Rectangle())   // make entire area tappable
             .onTapGesture { viewModel.handleTap() }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 30)
+                    .onEnded { value in
+                        if value.translation.width < 0 {
+                            viewModel.skipToNext()       // swipe left → next
+                        } else if value.translation.width > 0 {
+                            viewModel.skipToPrevious()   // swipe right → previous
+                        }
+                    }
+            )
         }
         .ignoresSafeArea()
         .statusBarHidden(true)
