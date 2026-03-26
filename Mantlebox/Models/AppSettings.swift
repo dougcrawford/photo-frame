@@ -1,5 +1,29 @@
 import Foundation
 
+// MARK: - Display Mode
+
+enum DisplayMode: String, CaseIterable, Codable {
+    case smartFill = "smartFill"
+    case fill = "fill"
+    case fit = "fit"
+
+    var displayName: String {
+        switch self {
+        case .smartFill: return "Smart Fill"
+        case .fill: return "Fill"
+        case .fit: return "Fit"
+        }
+    }
+
+    var description: String {
+        switch self {
+        case .smartFill: return "Fills screen, keeps faces/subjects visible"
+        case .fill: return "Fills screen, centred crop"
+        case .fit: return "Shows full photo, black bars if needed"
+        }
+    }
+}
+
 // MARK: - Interval Type
 
 enum IntervalType: String, CaseIterable, Codable {
@@ -37,6 +61,9 @@ struct AppSettings: Codable, Equatable {
 
     // Screen-on
     var keepDisplayOn: Bool = true
+
+    // Display mode
+    var displayMode: DisplayMode = .smartFill
 
     // Clock overlay
     var showClockOverlay: Bool = false

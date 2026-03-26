@@ -20,6 +20,7 @@
 		B00100010A000000 /* PhotosService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00100010A000000 /* PhotosService.swift */; };
 		B00100010B000000 /* SettingsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00100010B000000 /* SettingsService.swift */; };
 		B00100010C000000 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00100010C000000 /* AppDelegate.swift */; };
+		B001000120000000 /* PhotoAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001000120000000 /* PhotoAnalysisService.swift */; };
 		B00100010D000000 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00100010D000000 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -37,6 +38,7 @@
 		A00100010A000000 /* PhotosService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosService.swift; sourceTree = "<group>"; };
 		A00100010B000000 /* SettingsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsService.swift; sourceTree = "<group>"; };
 		A00100010C000000 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A001000120000000 /* PhotoAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAnalysisService.swift; sourceTree = "<group>"; };
 		A00100010D000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A00100010E000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C001000100000000 /* Mantlebox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mantlebox.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -106,6 +108,7 @@
 			children = (
 				A00100010A000000 /* PhotosService.swift */,
 				A00100010B000000 /* SettingsService.swift */,
+				A001000120000000 /* PhotoAnalysisService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -229,6 +232,7 @@
 				B00100010A000000 /* PhotosService.swift in Sources */,
 				B00100010B000000 /* SettingsService.swift in Sources */,
 				B00100010C000000 /* AppDelegate.swift in Sources */,
+				B001000120000000 /* PhotoAnalysisService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,7 +372,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -394,7 +398,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.4.3;
+				MARKETING_VERSION = 0.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
