@@ -8,6 +8,10 @@ struct SettingsView: View {
     @StateObject private var viewModel = SettingsViewModel()
     @Binding var showSettings: Bool
 
+    // Explicit focus management so the keyboard reliably appears on tap
+    private enum Field { case fixedInterval, randomMin, randomMax }
+    @FocusState private var focusedField: Field?
+
     var body: some View {
         NavigationStack {
             Form {
@@ -104,8 +108,11 @@ struct SettingsView: View {
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 80)
+                        .focused($focusedField, equals: .fixedInterval)
                     Text("sec").foregroundStyle(.secondary)
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = .fixedInterval }
             } else {
                 HStack {
                     Text("Minimum")
@@ -114,8 +121,11 @@ struct SettingsView: View {
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 80)
+                        .focused($focusedField, equals: .randomMin)
                     Text("sec").foregroundStyle(.secondary)
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = .randomMin }
                 HStack {
                     Text("Maximum")
                     Spacer()
@@ -123,8 +133,11 @@ struct SettingsView: View {
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 80)
+                        .focused($focusedField, equals: .randomMax)
                     Text("sec").foregroundStyle(.secondary)
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = .randomMax }
             }
         }
     }
