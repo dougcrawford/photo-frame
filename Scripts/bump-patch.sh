@@ -1,7 +1,7 @@
 #!/bin/bash
-# bump-minor.sh
-# Increments the MINOR component of MARKETING_VERSION in the Xcode project.
-# Resets the PATCH component to 0.  Called automatically by the pre-commit hook.
+# bump-patch.sh
+# Increments the PATCH component of MARKETING_VERSION in the Xcode project.
+# MAJOR and MINOR are managed manually.  Called automatically by the pre-commit hook.
 
 set -e
 
@@ -14,20 +14,21 @@ CURRENT=$(grep 'MARKETING_VERSION' "$PBXPROJ" \
   | sed 's/.*MARKETING_VERSION = //; s/;//; s/[[:space:]]//g')
 
 if [[ -z "$CURRENT" ]]; then
-  echo "bump-minor: ERROR — could not find MARKETING_VERSION in $PBXPROJ" >&2
+  echo "bump-patch: ERROR — could not find MARKETING_VERSION in $PBXPROJ" >&2
   exit 1
 fi
 
-# Parse MAJOR.MINOR.PATCH (handles missing patch component gracefully)
+# Parse MAJOR.MINOR.PATCH (defaults patch to 0 if missing)
 IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
 MAJOR="${MAJOR:-0}"
 MINOR="${MINOR:-0}"
+PATCH="${PATCH:-0}"
 
-NEW_VERSION="$MAJOR.$((MINOR + 1)).0"
+NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
 
 # Replace both Debug and Release occurrences
 sed -i '' \
   "s/MARKETING_VERSION = ${CURRENT};/MARKETING_VERSION = ${NEW_VERSION};/g" \
   "$PBXPROJ"
 
-echo "bump-minor: $CURRENT → $NEW_VERSION"
+echo "bump-patch: $CURRENT → $NEW_VERSION"
