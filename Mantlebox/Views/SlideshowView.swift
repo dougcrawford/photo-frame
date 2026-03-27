@@ -57,6 +57,11 @@ struct SlideshowView: View {
         if let current = viewModel.currentAsset {
             PhotoDisplayView(asset: current, targetSize: geo.size, displayMode: .smartFill)
                 .frame(width: geo.size.width, height: geo.size.height)
+        } else {
+            ProgressView()
+                .progressViewStyle(.circular)
+                .tint(.white)
+                .scaleEffect(2)
         }
     }
 
