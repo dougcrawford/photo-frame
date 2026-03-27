@@ -38,9 +38,9 @@ struct ClockOverlayView: View {
                     Text(Self.timeFormatter.string(from: now))
                         .font(.system(size: 28, weight: .bold))
 
-                    // Date — smaller, regular weight
+                    // Date — smaller, bold
                     Text(Self.dateFormatter.string(from: now))
-                        .font(.system(size: 14, weight: .regular))
+                        .font(.system(size: 14, weight: .bold))
                 }
                 .foregroundStyle(.white.opacity(0.85))
                 // Subtle shadow so text stays legible against any photo
