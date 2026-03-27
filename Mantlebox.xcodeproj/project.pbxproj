@@ -55,6 +55,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
+/* Begin PBXShellScriptBuildPhase section */
+		S001000100000000 /* Increment Build Number on Archive */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Increment Build Number on Archive";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "#!/bin/bash\n# Only increment the build number when archiving.\n# Xcode sets ACTION=install during Product > Archive.\nif [ \"$ACTION\" != \"install\" ]; then\n    exit 0\nfi\n\nPBXPROJ=\"${PROJECT_FILE_PATH}/project.pbxproj\"\n\n# Extract current build number\nCURRENT=$(grep -m1 'CURRENT_PROJECT_VERSION' \"$PBXPROJ\" | tr -d '[:space:]' | sed 's/CURRENT_PROJECT_VERSION=//' | sed 's/;//')\nNEW=$((CURRENT + 1))\n\n# Write new value back into the project file\nsed -i '' \"s/CURRENT_PROJECT_VERSION = ${CURRENT};/CURRENT_PROJECT_VERSION = ${NEW};/g\" \"$PBXPROJ\"\n\necho \"build number: ${CURRENT} → ${NEW}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXGroup section */
 		E001000100000000 = {
@@ -160,6 +181,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = X001000102000000 /* Build configuration list for PBXNativeTarget "Mantlebox" */;
 			buildPhases = (
+				S001000100000000 /* Increment Build Number on Archive */,
 				P001000101000000 /* Sources */,
 				D001000100000000 /* Frameworks */,
 				R001000100000000 /* Resources */,
@@ -280,7 +302,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -342,7 +364,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -376,7 +398,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.6;
+				MARKETING_VERSION = 0.5.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -402,7 +424,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.6;
+				MARKETING_VERSION = 0.5.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colaware.mantlebox;
 				PRODUCT_NAME = Mantlebox;
 				SWIFT_EMIT_LOC_STRINGS = YES;
