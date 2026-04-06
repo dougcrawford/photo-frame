@@ -68,6 +68,32 @@ struct AppSettings: Codable, Equatable {
     // Display mode
     var displayMode: DisplayMode = .smartFill
 
+    // MARK: - Migration-safe Decodable
+    //
+    // Uses decodeIfPresent for every field so that missing keys (e.g. after
+    // a schema change that adds a new field) fall back to the default value
+    // instead of throwing and wiping all existing settings.
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        selectedAlbumID      = try c.decodeIfPresent(String.self,      forKey: .selectedAlbumID)
+        selectedAlbumName    = try c.decodeIfPresent(String.self,      forKey: .selectedAlbumName)
+        intervalType         = try c.decodeIfPresent(IntervalType.self, forKey: .intervalType)      ?? .fixed
+        fixedInterval        = try c.decodeIfPresent(Double.self,       forKey: .fixedInterval)     ?? 30.0
+        randomIntervalMin    = try c.decodeIfPresent(Double.self,       forKey: .randomIntervalMin) ?? 30.0
+        randomIntervalMax    = try c.decodeIfPresent(Double.self,       forKey: .randomIntervalMax) ?? 180.0
+        blackoutEnabled      = try c.decodeIfPresent(Bool.self,         forKey: .blackoutEnabled)   ?? false
+        blackoutStartHour    = try c.decodeIfPresent(Int.self,          forKey: .blackoutStartHour)    ?? 22
+        blackoutStartMinute  = try c.decodeIfPresent(Int.self,          forKey: .blackoutStartMinute)  ?? 0
+        blackoutEndHour      = try c.decodeIfPresent(Int.self,          forKey: .blackoutEndHour)      ?? 6
+        blackoutEndMinute    = try c.decodeIfPresent(Int.self,          forKey: .blackoutEndMinute)    ?? 0
+        keepDisplayOn        = try c.decodeIfPresent(Bool.self,         forKey: .keepDisplayOn)     ?? true
+        showClockOverlay     = try c.decodeIfPresent(Bool.self,         forKey: .showClockOverlay)  ?? false
+        displayMode          = try c.decodeIfPresent(DisplayMode.self,  forKey: .displayMode)       ?? .smartFill
+    }
+
     // MARK: Computed helpers
 
     /// Returns the display interval in seconds for the current settings
