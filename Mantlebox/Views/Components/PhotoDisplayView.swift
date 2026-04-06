@@ -54,6 +54,7 @@ struct PhotoDisplayView: View {
             .resizable()
             .scaledToFit()
             .frame(width: targetSize.width, height: targetSize.height)
+            .background(Color.black)  // covers letterbox areas on both layers, keeping bars black during cross-dissolve
     }
 
     /// Fills the container, offset so the focal point stays visible
