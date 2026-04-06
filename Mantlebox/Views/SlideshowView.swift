@@ -55,7 +55,7 @@ struct SlideshowView: View {
     @ViewBuilder
     private func photoContent(geo: GeometryProxy) -> some View {
         if let current = viewModel.currentAsset {
-            PhotoDisplayView(asset: current, targetSize: geo.size, displayMode: .smartFill)
+            PhotoDisplayView(asset: current, targetSize: geo.size, displayMode: viewModel.displayMode)
                 .frame(width: geo.size.width, height: geo.size.height)
         } else {
             ProgressView()

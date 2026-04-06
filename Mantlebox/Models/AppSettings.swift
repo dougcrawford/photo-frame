@@ -65,6 +65,9 @@ struct AppSettings: Codable, Equatable {
     // Clock overlay
     var showClockOverlay: Bool = false
 
+    // Display mode
+    var displayMode: DisplayMode = .smartFill
+
     // MARK: Computed helpers
 
     /// Returns the display interval in seconds for the current settings
