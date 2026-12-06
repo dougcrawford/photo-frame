@@ -1,0 +1,25 @@
+[tracker]
+kind = "linear"
+team = "DCC"
+project = "5c0e65af-0d82-4a98-b1ea-e7aacb90210b"
+
+[engine]
+kind = "sortie"
+
+[agent]
+kind = "claude-code"
+model = ""
+effort = ""
+[agent.limits]
+max_concurrent = 0
+max_turns = 50
+max_budget_usd = 0.0
+
+[lifecycle]
+plan_gate = true
+auto_merge = false
+require_ci = false
+
+[checks]
+
+[permissions]
