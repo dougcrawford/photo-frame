@@ -88,12 +88,12 @@ final class SlideshowViewModel: ObservableObject {
 
                 if inBlackout {
                     // During blackout: check again in 30 seconds
-                    try? await Task.sleep(for: .seconds(30))
+                    try? await Task.sleep(nanoseconds: UInt64(30 * 1_000_000_000))
                     continue
                 }
 
                 guard !shuffledAssets.isEmpty else {
-                    try? await Task.sleep(for: .seconds(5))
+                    try? await Task.sleep(nanoseconds: UInt64(5 * 1_000_000_000))
                     continue
                 }
 
@@ -101,7 +101,7 @@ final class SlideshowViewModel: ObservableObject {
 
                 // Wait for the configured interval
                 let interval = settings.resolvedInterval
-                try? await Task.sleep(for: .seconds(interval))
+                try? await Task.sleep(nanoseconds: UInt64(interval * 1_000_000_000))
 
                 if Task.isCancelled { break }
 
@@ -123,7 +123,7 @@ final class SlideshowViewModel: ObservableObject {
         blackoutCheckTimer?.cancel()
         blackoutCheckTimer = Task {
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(60))
+                try? await Task.sleep(nanoseconds: UInt64(60 * 1_000_000_000))
                 guard !Task.isCancelled else { break }
                 let inBlackout = settings.isBlackout()
                 if inBlackout != isBlackout {
@@ -180,7 +180,7 @@ final class SlideshowViewModel: ObservableObject {
     private func scheduleControlHide() {
         controlHideTask?.cancel()
         controlHideTask = Task {
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(nanoseconds: UInt64(3 * 1_000_000_000))
             guard !Task.isCancelled else { return }
             showControls = false
         }

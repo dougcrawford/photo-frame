@@ -45,7 +45,7 @@ struct SlideshowView: View {
         }
         .ignoresSafeArea()
         .statusBarHidden(true)
-        .persistentSystemOverlays(.hidden)
+        .hidePersistentSystemOverlays()
         .onAppear { viewModel.start() }
         .onDisappear { viewModel.stop() }
     }
@@ -88,5 +88,17 @@ struct SlideshowView: View {
         }
         .transition(.opacity)
         .animation(.easeInOut(duration: 0.3), value: viewModel.showControls)
+    }
+}
+
+private extension View {
+    /// `persistentSystemOverlays` requires iOS 16; on iOS 15 the overlays stay visible.
+    @ViewBuilder
+    func hidePersistentSystemOverlays() -> some View {
+        if #available(iOS 16, *) {
+            persistentSystemOverlays(.hidden)
+        } else {
+            self
+        }
     }
 }

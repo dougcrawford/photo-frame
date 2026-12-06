@@ -31,7 +31,7 @@ struct PhotoDisplayView: View {
             }
         }
         .onAppear   { loadImage(for: asset, initial: true)  }
-        .onChange(of: asset.localIdentifier) { loadImage(for: asset, initial: false) }
+        .onChange(of: asset.localIdentifier) { _ in loadImage(for: asset, initial: false) }
     }
 
     // MARK: - Image Rendering

@@ -13,7 +13,7 @@ struct SettingsView: View {
     @FocusState private var focusedField: Field?
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 albumSection
                 intervalSection
@@ -29,10 +29,11 @@ struct SettingsView: View {
                         viewModel.saveSettings()
                         onDone()
                     }
-                    .fontWeight(.semibold)
+                    .font(.body.weight(.semibold))
                 }
             }
         }
+        .navigationViewStyle(.stack)
         .task { await viewModel.loadAlbums() }
     }
 
@@ -58,7 +59,6 @@ struct SettingsView: View {
                                 .tag(Optional(album.id))
                         }
                     }
-                    .pickerStyle(.navigationLink)
                 }
             case .denied, .restricted:
                 Label {
@@ -179,7 +179,6 @@ struct SettingsView: View {
                     .tag(mode)
                 }
             }
-            .pickerStyle(.navigationLink)
             Toggle("Keep Display On", isOn: $viewModel.settings.keepDisplayOn)
             Toggle("Show Clock & Date", isOn: $viewModel.settings.showClockOverlay)
         }
